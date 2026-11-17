@@ -9,45 +9,6 @@ namespace Database.IEC.Inputs
     {
         public static class Utils
         {
-            public static string? Clean(string text)
-            {
-                if (text.Length == 1 && text == "_")
-                    return null;
-                
-                if (text.Equals("null", StringComparison.OrdinalIgnoreCase))
-                    return null;
-
-                return text
-                    .Trim(' ', '"')
-                    .Replace("%", string.Empty)
-                    .Replace("  ", " ")
-                    .Replace("   ", " ")
-                    .Replace("    ", " ");
-            }
-            public static string Titlelise(string title)
-            {
-                title = title.ToUpper();
-                System.Text.StringBuilder stringBuilder = new();
-                for (int index = 0, ff = -1; index < title.Length; index++)
-                {
-                    stringBuilder.Append(ff == -1 ? title[index] : char.ToLower(title[index]));
-                    ff = title[index] == ' ' || title[index] == '/' || title[index] == '\\' || title[index] == '-' || title[index] == '['
-                        ? -1
-                        : 0;
-                }
-
-                title = stringBuilder.ToString()
-                    .Replace("(sa)", "(SA)");
-
-                if (title.EndsWith(" dc", StringComparison.OrdinalIgnoreCase))
-                    title = string.Join("", title[0..^3]) + " DC";
-                else if (title.EndsWith(" np", StringComparison.OrdinalIgnoreCase))
-                    title = string.Join("", title[0..^3]) + " NP";
-                else if (title.EndsWith(" sa", StringComparison.OrdinalIgnoreCase))
-                    title = string.Join("", title[0..^3]) + " SA";
-
-                return title;
-            }
             public static string[] RowsFromLine(string line, int expectedRowCount)
             {
                 string newline = "";
@@ -110,7 +71,7 @@ namespace Database.IEC.Inputs
                 string[] rows = newline.Split(',');
 
                 if (rows.Length != expectedRowCount && string.IsNullOrEmpty(rows.Last()))
-                    rows = rows.Take(rows.Length - 1).ToArray();
+                    rows = [.. rows.Take(rows.Length - 1)];
 
                 if (rows.Length != expectedRowCount)
                     throw new Exception(string.Format("Bad Row Count \n {0}", newline));
@@ -124,16 +85,16 @@ namespace Database.IEC.Inputs
                 {
                     true when row.Contains("1994") => true switch
                     {
-                        true when row.Contains(XycloneDesigns.Apis.IEC.Tables.ElectoralEvent.Types.National, StringComparison.OrdinalIgnoreCase) => 1,
-                        true when row.Contains(XycloneDesigns.Apis.IEC.Tables.ElectoralEvent.Types.Provincial, StringComparison.OrdinalIgnoreCase) => 2,
+                        true when row.Contains(ElectoralEvent.Types.National, StringComparison.OrdinalIgnoreCase) => 1,
+                        true when row.Contains(ElectoralEvent.Types.Provincial, StringComparison.OrdinalIgnoreCase) => 2,
 
                         _ => throw new Exception("1994 ElectoralEvent with no type")
                     },
 
                     true when row.Contains("1999") => true switch
                     {
-                        true when row.Contains(XycloneDesigns.Apis.IEC.Tables.ElectoralEvent.Types.National, StringComparison.OrdinalIgnoreCase) => 3,
-                        true when row.Contains(XycloneDesigns.Apis.IEC.Tables.ElectoralEvent.Types.Provincial, StringComparison.OrdinalIgnoreCase) => 4,
+                        true when row.Contains(ElectoralEvent.Types.National, StringComparison.OrdinalIgnoreCase) => 3,
+                        true when row.Contains(ElectoralEvent.Types.Provincial, StringComparison.OrdinalIgnoreCase) => 4,
 
                         _ => throw new Exception("1999 ElectoralEvent with no type")
                     },
@@ -142,8 +103,8 @@ namespace Database.IEC.Inputs
 
                     true when row.Contains("2004") => true switch
                     {
-                        true when row.Contains(XycloneDesigns.Apis.IEC.Tables.ElectoralEvent.Types.National, StringComparison.OrdinalIgnoreCase) => 6,
-                        true when row.Contains(XycloneDesigns.Apis.IEC.Tables.ElectoralEvent.Types.Provincial, StringComparison.OrdinalIgnoreCase) => 7,
+                        true when row.Contains(ElectoralEvent.Types.National, StringComparison.OrdinalIgnoreCase) => 6,
+                        true when row.Contains(ElectoralEvent.Types.Provincial, StringComparison.OrdinalIgnoreCase) => 7,
 
                         _ => throw new Exception("2004 ElectoralEvent with no type")
                     },
@@ -152,8 +113,8 @@ namespace Database.IEC.Inputs
 
                     true when row.Contains("2009") => true switch
                     {
-                        true when row.Contains(XycloneDesigns.Apis.IEC.Tables.ElectoralEvent.Types.National, StringComparison.OrdinalIgnoreCase) => 9,
-                        true when row.Contains(XycloneDesigns.Apis.IEC.Tables.ElectoralEvent.Types.Provincial, StringComparison.OrdinalIgnoreCase) => 10,
+                        true when row.Contains(ElectoralEvent.Types.National, StringComparison.OrdinalIgnoreCase) => 9,
+                        true when row.Contains(ElectoralEvent.Types.Provincial, StringComparison.OrdinalIgnoreCase) => 10,
 
                         _ => throw new Exception("2009 ElectoralEvent with no type")
                     },
@@ -162,8 +123,8 @@ namespace Database.IEC.Inputs
 
                     true when row.Contains("2014") => true switch
                     {
-                        true when row.Contains(XycloneDesigns.Apis.IEC.Tables.ElectoralEvent.Types.National, StringComparison.OrdinalIgnoreCase) => 12,
-                        true when row.Contains(XycloneDesigns.Apis.IEC.Tables.ElectoralEvent.Types.Provincial, StringComparison.OrdinalIgnoreCase) => 13,
+                        true when row.Contains(ElectoralEvent.Types.National, StringComparison.OrdinalIgnoreCase) => 12,
+                        true when row.Contains(ElectoralEvent.Types.Provincial, StringComparison.OrdinalIgnoreCase) => 13,
 
                         _ => throw new Exception("2014 ElectoralEvent with no type")
                     },
@@ -172,8 +133,8 @@ namespace Database.IEC.Inputs
 
                     true when row.Contains("2019") => true switch
                     {
-                        true when row.Contains(XycloneDesigns.Apis.IEC.Tables.ElectoralEvent.Types.National, StringComparison.OrdinalIgnoreCase) => 15,
-                        true when row.Contains(XycloneDesigns.Apis.IEC.Tables.ElectoralEvent.Types.Provincial, StringComparison.OrdinalIgnoreCase) => 16,
+                        true when row.Contains(ElectoralEvent.Types.National, StringComparison.OrdinalIgnoreCase) => 15,
+                        true when row.Contains(ElectoralEvent.Types.Provincial, StringComparison.OrdinalIgnoreCase) => 16,
 
                         _ => throw new Exception("2019 ElectoralEvent with no type")
                     },
@@ -182,9 +143,9 @@ namespace Database.IEC.Inputs
 
                     true when row.Contains("2024") => true switch
                     {
-                        true when row.Contains(XycloneDesigns.Apis.IEC.Tables.ElectoralEvent.Types.National, StringComparison.OrdinalIgnoreCase) => 18,
-                        true when row.Contains(XycloneDesigns.Apis.IEC.Tables.ElectoralEvent.Types.Provincial, StringComparison.OrdinalIgnoreCase) => 19,
-                        true when row.Contains(XycloneDesigns.Apis.IEC.Tables.ElectoralEvent.Types.Regional, StringComparison.OrdinalIgnoreCase) => 20,
+                        true when row.Contains(ElectoralEvent.Types.National, StringComparison.OrdinalIgnoreCase) => 18,
+                        true when row.Contains(ElectoralEvent.Types.Provincial, StringComparison.OrdinalIgnoreCase) => 19,
+                        true when row.Contains(ElectoralEvent.Types.Regional, StringComparison.OrdinalIgnoreCase) => 20,
 
                         _ => throw new Exception("2024 ElectoralEvent with no type")
                     },
@@ -196,7 +157,7 @@ namespace Database.IEC.Inputs
             }
             public static string? RowToBallotType(string row)
             {
-                return Clean(row)?.ToLower() is not string ballottype ? null : ballottype switch
+                return row.Clean()?.ToLower() is not string ballottype ? null : ballottype switch
                 {
                     "dma dc 60%" or "dma dc 60" => "municipal.dmadc60",
                     "dc 40%" or "dc 40" => "municipal.dc40",
@@ -205,19 +166,19 @@ namespace Database.IEC.Inputs
             }
             public static DateTime? RowToDateTime(string row)
             {
-                return Clean(row) is string _row && DateTime.TryParse(_row, out DateTime value) 
+                return row.Clean() is string _row && DateTime.TryParse(_row, out DateTime value) 
                     ? value 
                     : new DateTime?();
             }
             public static decimal? RowToDecimal(string row)
             {
-                return Clean(row) is string _row && decimal.TryParse(_row, out decimal value)
+                return row.Clean() is string _row && decimal.TryParse(_row, out decimal value)
                     ? value
                     : new decimal?();
             }
             public static int? RowToInt(string row)
             {
-                return Clean(row) is string _row && int.TryParse(_row, out int value)
+                return row.Clean() is string _row && int.TryParse(_row, out int value)
                     ? value
                     : new int?();
             }
@@ -242,7 +203,7 @@ namespace Database.IEC.Inputs
                 string[] textSplit = _text.Split('-', 2);
 
                 if (textSplit.Length == 1 && textSplit[0].EndsWith(']'))
-                    return Clean(textSplit[0].Split('[')[0])?.Replace("KZDMA", "KZNDMA");
+                    return textSplit[0].Split('[')[0].Clean()?.Replace("KZDMA", "KZNDMA");
 
                 _text = textSplit[0]
                     .Replace("KZDMA", "KZNDMA")
@@ -457,7 +418,7 @@ namespace Database.IEC.Inputs
                 if (_text.Contains("out of country", StringComparison.OrdinalIgnoreCase))
                     return "Out of Country";
 
-                if (Clean(_text) is not string cleaned)
+                if (_text.Clean() is not string cleaned)
                     return null;
 
                 _text = cleaned.ToUpper() switch
@@ -489,30 +450,33 @@ namespace Database.IEC.Inputs
                 if (_text.Contains('-') is false)
                 {
                     if (_text.Any(_ => _ == '[' || _ == ']'))
-                        return Titlelise(_text.Split('[', 2)[1].Trim(' ', ']'));
+                        return _text.Split('[', 2)[1].Trim(' ', ']').Titlelise();
 
                     return _text;
                 }
 
                 string[] textSplit = _text.Split('-', 2);
 
-                string[] name = (Clean(textSplit[1]) ?? textSplit[1])
+                string[] name = (textSplit[1].Clean() ?? textSplit[1])
                     .Replace("]", "")
                     .Split('[', 2);
 
                 if (name.Length != 2)
                     return name[0];
 
-                name[0] = Titlelise(Clean(name[0]) ?? name[0]);
-                name[1] = Titlelise(Clean(name[1]) ?? name[1]);
+                name[0] = name[0].Clean() ?? name[0];
+                name[1] = name[1].Clean() ?? name[1];
+
+                name[0] = name[0].Titlelise();
+                name[1] = name[1].Titlelise();
 
                 if (name[0] == name[1])
                     return name[0];
 
-                if (string.Equals(name[0], name[1], StringComparison.OrdinalIgnoreCase)) return Titlelise(name[0]);
-                if (string.Equals(name[0], Clean(textSplit[0]), StringComparison.OrdinalIgnoreCase)) return Titlelise(name[1]);
+                if (string.Equals(name[0], name[1], StringComparison.OrdinalIgnoreCase)) return name[0].Titlelise();
+                if (string.Equals(name[0], textSplit[0].Clean(), StringComparison.OrdinalIgnoreCase)) return name[1].Titlelise();
 
-                return string.Format("{0}, {1}", Titlelise(name[0]), Titlelise(name[1]));
+                return string.Format("{0}, {1}", name[0].Titlelise(), name[1].Titlelise());
             }
             public static string? RowToPartyName(string row)
             {
@@ -520,7 +484,7 @@ namespace Database.IEC.Inputs
                     .Replace("-/", " ")
                     .Replace('\\', '/')
                     .Split('/')
-                    .Select(_ => Clean(_))
+                    .Select(_ => _.Clean())
                     .OfType<string>());
 
                 row = row.ToUpper()
@@ -581,7 +545,7 @@ namespace Database.IEC.Inputs
                         _ => row
                     };
 
-                row = Titlelise(row);
+                row = row.Titlelise();
 
                 return row
                     .Replace("Kz221", "KZ221")
@@ -600,50 +564,30 @@ namespace Database.IEC.Inputs
             }
             public static int? RowToProvincePk(string row)
             {
-                return Clean(row)?.ToLower() switch
+                return row.Clean()?.ToLower() switch
                 {
-                    "eastern cape" => 1,
-                    "free state" => 2,
-                    "gauteng" => 3,
-                    "kwa-zulu natal" or
-                    "kwazulu natal" or
-                    "kwazulu-natal" => 4,
-                    "limpopo" => 5,
-                    "mpumalanga" => 6,
-                    "north west" => 7,
-                    "northern cape" => 8,
-                    "western cape" => 9,
+                    "ec" or "eastern cape" => 1,
+                    "fs" or "free state" => 2,
+                    "gt" or "gauteng" => 3,
+                    "kzn" or "kwa-zulu natal" or "kwazulu natal" or "kwazulu-natal" => 4,
+                    "lim" or "limpopo" => 5,
+                    "mp" or "mpumalanga" => 6,
+                    "nw" or "north west" => 7,
+                    "nc" or "northern cape" => 8,
+                    "wc" or "western cape" => 9,
 
                     _ => new int?()
                 };
             }
             public static string? RowToString(string row)
             {
-                return Clean(row);
+                return row.Clean();
             }
             public static string? RowToWard(string row)
             {
                 row = row.Replace("Ward", string.Empty);
                 
                 return RowToString(row);
-            }
-
-            public static string ProvincePkToId(int pk)
-            {
-                return pk switch
-                {
-                    1 => "EC",
-                    2 => "FS",
-                    3 => "GT",
-                    4 => "KZN",
-                    5 => "LIM",
-                    6 => "MP",
-                    7 => "NW",
-                    8 => "NC",
-                    9 => "WC",
-
-                    _ => throw new Exception(string.Format("Province pk what {0} ???", pk))
-                };
             }
         }
     }

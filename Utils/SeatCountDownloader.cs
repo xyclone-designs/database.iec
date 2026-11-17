@@ -1174,7 +1174,7 @@ namespace Database.IEC.Utils
 						5 => "NP",
 						9 => "WP",
 
-						_ => CSV.Utils.ProvincePkToId(pk)
+						_ => pk.ToProvinceId()
 					};
 
 					string file = string.Format("{0}_{1}.xls", urivalue.prefix, municipality);

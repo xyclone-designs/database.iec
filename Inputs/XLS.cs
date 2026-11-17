@@ -1,11 +1,12 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 
 namespace Database.IEC.Inputs
 {
 	public static partial class XLS
-	{
+    {
         public abstract class Seats(DataSet dataSet)
         {
             public string? MunicipalityGeo { get; set; }

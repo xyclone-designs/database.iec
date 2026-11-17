@@ -1,16 +1,19 @@
 [
   {
-    "DateCreated": "10-06-2025",
-    "DateEdited": "10-06-2025",
-    "Name": "iec.NE.1994.[1].db.zip",
-    "Url": "https://raw.githubusercontent.com/xyclone-designs/database.iec/refs/heads/main/.output/iec.NE.1994.[1].db.zip",
-    "Description": "individual zipped database for national elections held in 1994"
+    "DateCreated": "17-11-2026",
+    "DateEdited": "17-11-2026",
+    "Name": "iec.db.zip",
+    "Url": "https://raw.githubusercontent.com/xyclone-designs/database.iec/refs/heads/main/.output/iec.db.zip",
+    "Description": "zipped  database"
   },
   {
-    "DateCreated": "10-06-2025",
-    "DateEdited": "10-06-2025",
-    "Name": "iec.NE.1994.[1].db.gz",
-    "Url": "https://raw.githubusercontent.com/xyclone-designs/database.iec/refs/heads/main/.output/iec.NE.1994.[1].db.gz",
+    "DateCreated": "17-11-2026",
+    "DateEdited": "17-11-2026",
+    "Name": "iec.db.gz",
+    "Url": "https://raw.githubusercontent.com/xyclone-designs/database.iec/refs/heads/main/.output/iec.db.gz",
+    "Description": "g-zipped  database"
+  }
+]fs/heads/main/.output/iec.NE.1994.[1].db.gz",
     "Description": "individual g-zipped database for national elections held in 1994"
   },
   {

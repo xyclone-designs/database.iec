@@ -18,8 +18,8 @@
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageReference Include="System.Text.Encoding.CodePages" Version="11.0.0" />
     <PackageReference Include="XycloneDesigns.Apis.IEC" Version="2.2.0" />
-    <PackageReference Include="XycloneDesigns.Extensions.CSharp" Version="1.1.0" />
-    <PackageReference Include="XycloneDesigns.Extensions.GZip" Version="1.1.1" />
+    <PackageReference Include="XycloneDesigns.Extensions.CSharp" Version="1.1.2" />
+    <PackageReference Include="XycloneDesigns.Extensions.GZip" Version="1.1.2" />
     <PackageReference Include="XycloneDesigns.Extensions.SQLite" Version="1.1.0" />
   </ItemGroup>
 

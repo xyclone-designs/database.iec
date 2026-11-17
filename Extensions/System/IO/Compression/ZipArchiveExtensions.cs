@@ -5,8 +5,8 @@ using SQLite;
 using System.Collections.Generic;
 using System.Linq;
 
-using XycloneDesigns.Apis.IEC.Tables;
 using XycloneDesigns.Apis.General.Tables;
+using XycloneDesigns.Apis.IEC.Tables;
 
 namespace System.IO.Compression
 {
@@ -46,21 +46,24 @@ namespace System.IO.Compression
 						
                         });
 
-					yield return new ElectoralEvent
-					{
-						Pk = CSV.Utils.RowToElectoralEvent(grouped.First()[0]) ?? throw new Exception(),
-						Abbr = grouped.First()[1],
-						Date = grouped.First()[2],
-						Name = grouped.First()[0],
-						Type = ElectoralEvent.ToType(grouped.Key),
-						List_PkParty_Designation_NationalAllocation = ElectoralEvent.IsNational(grouped.Key) ? string.Join(',', allocations) : null,
-						List_PkParty_IdProvince_ProvincialAllocation = ElectoralEvent.IsProvincial(grouped.Key) ? string.Join(',', allocations) : null,
-						List_PkParty_IdProvince_RegionalAllocation = ElectoralEvent.IsRegional(grouped.Key) ? string.Join(',', allocations) : null,
-					};
+					int pk = CSV.Utils.RowToElectoralEvent(grouped.First()[0]) ?? throw new Exception();
+
+					if (sqliteConnection.Find<ElectoralEvent>(pk) is null)
+						yield return new ElectoralEvent
+						{
+							Pk = pk,
+							Abbr = grouped.First()[1],
+							Date = grouped.First()[2],
+							Name = grouped.First()[0],
+							Type = ElectoralEvent.ToType(grouped.Key),
+							List_PkParty_Designation_NationalAllocation = ElectoralEvent.IsNational(grouped.Key) ? string.Join(',', allocations) : null,
+							List_PkParty_IdProvince_ProvincialAllocation = ElectoralEvent.IsProvincial(grouped.Key) ? string.Join(',', allocations) : null,
+							List_PkParty_IdProvince_RegionalAllocation = ElectoralEvent.IsRegional(grouped.Key) ? string.Join(',', allocations) : null,
+						};
 				}
 			}
 
-			sqliteConnection.InsertAll(ElectoralEvents());
+            sqliteConnection.InsertAll(ElectoralEvents());
 		}
         public static void ReadDataProvinces(this ZipArchive zipArchive, SQLiteConnection sqliteConnection, StreamWriter log)
         {
@@ -74,18 +77,29 @@ namespace System.IO.Compression
 					if (sqliteConnection.Table<Province>().Any(_ => _.Code == columns[0]) is false)
 						yield return columns;
 			}
-
-            sqliteConnection.InsertAll(Rows().Select(row => new Province
+			IEnumerable<Province> Provinces()
 			{
-				// code,name,capital,population,squareKms,urlWebsite
-				
-				Code = row[0],
-				Name = row[1],
-				Capital = row[2],
-				Population = int.Parse(row[3]),
-				SquareKms = int.Parse(row[4]),
-				UrlWebsite = row[5],
-			}));
+				foreach (string[] row in Rows())
+				{
+                    int pk = CSV.Utils.RowToProvincePk(row[1]) ?? throw new Exception();
+
+                    if (sqliteConnection.Find<Province>(pk) is null)
+						yield return new Province
+						{
+							// code,name,capital,population,squareKms,urlWebsite
+
+							Pk = pk,
+							Code = row[0],
+							Name = row[1],
+							Capital = row[2],
+							Population = int.Parse(row[3]),
+							SquareKms = int.Parse(row[4]),
+							UrlWebsite = row[5],
+						};
+                }
+			}
+
+            sqliteConnection.InsertAll(Provinces());
         }
         public static void ReadDataParties(this ZipArchive zipArchive, SQLiteConnection sqliteConnection, StreamWriter log)
         {
@@ -102,8 +116,8 @@ namespace System.IO.Compression
 				Console.WriteLine("[{0}]: {1} - {2}", line, columns[0], columns[1]);
 
 				if (columns.Length != 6) throw new ArgumentException("Too many columns");
-				
-				parties.Add(new Party
+
+				Party party = new ()
 				{
 					// name,abbr,color,headquarters,urlLogo,urlWebsite
 
@@ -113,7 +127,10 @@ namespace System.IO.Compression
 					Headquarters = string.Equals("{placeholder}", columns[3]) is false ? columns[3] : null,
 					UrlLogo = string.Equals("{placeholder}", columns[4]) is false ? columns[4] : null,
 					UrlWebsite = string.Equals("{placeholder}", columns[5]) is false ? columns[5] : null,
-				});
+				};
+
+				if (sqliteConnection.Table<Party>().FirstOrDefault(_ => _.Name == party.Name) is null)
+					parties.Add(party);
 			}
 
 			sqliteConnection.InsertAll(parties);
