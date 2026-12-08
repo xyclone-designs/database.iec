@@ -17,7 +17,10 @@ Data for the following elections is present
 - 2016 Municipal 
 - 2019 National 
 - 2019 Provincial 
-- 2021 Municipal 
+- 2021 Municipal
+- 2024 National 
+- 2024 Provincial
+- 2024 Regional
 - 2026 Municipal 
 
 # Data Sources
